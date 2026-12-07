@@ -77,7 +77,7 @@ class ApiSmoke(Server):
     def test_01_real_engine_and_legal_moves(self):
         white = self.done(self.submit(side="white"))["state"]
         self.assertEqual(len(white["legal"]), 20)
-        self.assertEqual(white["backend"], "hybrid")
+        self.assertEqual(white["backend"], "rainbow")
         result = self.call("/api/move", {"side": "white", "level": 20,
             "time_ms": 50, "moves": [], "fen": white["fen"], "move": "e2e4"})
         state = self.done(result["id"])["state"]
@@ -105,8 +105,8 @@ class ApiSmoke(Server):
         self.assertGreaterEqual(b["queue_ms"], 700)
 
     def test_03_cancel_active_and_queued_jobs(self):
-        first = self.submit(time_ms=5000)
-        second = self.submit(time_ms=5000)
+        first = self.submit(time_ms=1000)
+        second = self.submit(time_ms=1000)
         for job in (first, second):
             self.call("/api/cancel", {"id": job})
         self.assertEqual(self.done(first)["phase"], "cancelled")
@@ -120,21 +120,21 @@ class ApiSmoke(Server):
         self.assertLessEqual(a["telemetry"]["depth"], 2)
         self.assertLessEqual(a["telemetry"]["nodes"], 128)
         with self.assertRaises(urllib.error.HTTPError) as error:
-            self.submit(time_ms=5001)
+            self.submit(time_ms=1001)
         self.assertEqual(error.exception.code, 400)
         error.exception.close()
 
     def test_05_queue_is_bounded(self):
-        jobs = [self.submit(time_ms=5000)]
+        jobs = [self.submit(time_ms=1000)]
         deadline = time.monotonic() + 2
         while self.call("/api/jobs/" + jobs[0])["phase"] != "running":
             self.assertLess(time.monotonic(), deadline)
             time.sleep(0.01)
         try:
             for _ in range(8):
-                jobs.append(self.submit(time_ms=5000))
+                jobs.append(self.submit(time_ms=1000))
             with self.assertRaises(urllib.error.HTTPError) as error:
-                self.submit(time_ms=5000)
+                self.submit(time_ms=1000)
             self.assertEqual(error.exception.code, 429)
             error.exception.close()
         finally:
@@ -143,27 +143,26 @@ class ApiSmoke(Server):
             for job in jobs:
                 self.assertEqual(self.done(job)["phase"], "cancelled")
 
-    def test_06_drowsy_dispatch_controls_and_legal_reply(self):
-        cat = self.done(self.submit(backend="drowsy", delta_cp=240,
-            theta=0.75, nodes=128, depth=3))["state"]
-        self.assertEqual(cat["backend"], "drowsy")
-        self.assertEqual(cat["delta_cp"], 240)
-        self.assertAlmostEqual(cat["theta"], 0.75)
-        self.assertEqual(len(cat["moves"]), 1)
-        self.assertEqual(cat["side"], "black")
-        self.assertLessEqual(cat["telemetry"]["nodes"], 128)
-        self.assertLessEqual(cat["telemetry"]["drowsy"]["deepest_ply"], 3)
-        self.assertIn("fail_meow", cat["telemetry"]["drowsy"])
-        self.assertIn("fail_zoomies", cat["telemetry"]["drowsy"])
-        distracted = self.done(self.submit(backend="drowsy", theta=1, nodes=128))["state"]
-        self.assertGreater(distracted["telemetry"]["drowsy"]["ignored_boring"], 0)
+    def test_06_rainbow_default_and_other_backends(self):
+        prism = self.done(self.submit(nodes=128, depth=3))["state"]
+        self.assertEqual(prism["backend"], "rainbow")
+        self.assertEqual(len(prism["moves"]), 1)
+        self.assertEqual(prism["side"], "black")
+        self.assertLessEqual(prism["telemetry"]["nodes"], 128)
+        self.assertLessEqual(prism["telemetry"]["depth"], 3)
+        self.assertIn("spectrum", prism["telemetry"]["rainbow"])
+        self.assertIn("king_blue", prism["telemetry"]["rainbow"]["spectrum"])
+        hybrid = self.done(self.submit(backend="hybrid", nodes=128))["state"]
+        self.assertEqual(hybrid["backend"], "hybrid")
+        self.assertIsNone(hybrid["telemetry"]["rainbow"])
         serious = self.done(self.submit(backend="serious", nodes=128))["state"]
         self.assertEqual(serious["backend"], "serious")
-        self.assertIsNone(serious["telemetry"]["drowsy"])
-        with self.assertRaises(urllib.error.HTTPError) as error:
-            self.submit(backend="drowsy", theta=1.1)
-        self.assertEqual(error.exception.code, 400)
-        error.exception.close()
+        self.assertIsNone(serious["telemetry"]["rainbow"])
+        for removed in ("drowsy", "manifold"):
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.submit(backend=removed, nodes=128)
+            self.assertEqual(error.exception.code, 400)
+            error.exception.close()
 
 
     def test_07_replay_notation_without_search_or_board_change(self):
@@ -187,16 +186,19 @@ class ApiSmoke(Server):
         self.assertGreater(plain["telemetry"]["nodes"], 0)
 
 
-    def test_09_hybrid_default_finds_mate_and_preserves_history(self):
-        options = {"side": "white", "level": 20, "time_ms": 100,
-                   "moves": ["f2f3", "e7e5"], "backend": "hybrid"}
-        before = self.call("/api/state", options)
-        ticket = self.call("/api/move", {**options, "fen": before["fen"], "move": "g2g4"})
-        state = self.done(ticket["id"])["state"]
-        self.assertEqual(state["backend"], "hybrid")
-        self.assertEqual(state["moves"], ["f2f3", "e7e5", "g2g4", "d8h4"])
-        self.assertEqual(state["san_moves"][-1], "Qh4#")
-        self.assertEqual(state["outcome"], "Checkmate — Chen wins")
+    def test_09_rainbow_default_and_hybrid_find_mate(self):
+        for backend in (None, "hybrid"):
+            options = {"side": "white", "level": 20, "time_ms": 100,
+                       "moves": ["f2f3", "e7e5"]}
+            if backend is not None:
+                options["backend"] = backend
+            before = self.call("/api/state", options)
+            ticket = self.call("/api/move", {**options, "fen": before["fen"], "move": "g2g4"})
+            state = self.done(ticket["id"])["state"]
+            self.assertEqual(state["backend"], backend or "rainbow")
+            self.assertEqual(state["moves"], ["f2f3", "e7e5", "g2g4", "d8h4"])
+            self.assertEqual(state["san_moves"][-1], "Qh4#")
+            self.assertEqual(state["outcome"], "Checkmate — Chen wins")
 
 
 class PoolSmoke(Server):
@@ -211,7 +213,7 @@ class PoolSmoke(Server):
         self.fail("Six searches did not overlap; receiver may serialize search")
 
     def test_parallel_searches_queue_timing_and_cancellation(self):
-        first = [self.submit(time_ms=2000) for _ in range(6)]
+        first = [self.submit(time_ms=1000) for _ in range(6)]
         self.running(first)
         queued = self.submit(time_ms=1000)
         self.assertEqual(self.call("/api/jobs/" + queued)["phase"], "queued")
@@ -220,13 +222,13 @@ class PoolSmoke(Server):
             self.assertEqual(result["phase"], "done")
             self.assertEqual(len(result["state"]["moves"]), 1)
         result = self.done(queued)
-        self.assertGreaterEqual(result["queue_ms"], 1200)
+        self.assertGreaterEqual(result["queue_ms"], 650)
         self.assertGreaterEqual(result["state"]["telemetry"]["ms"], 900)
-        active = [self.submit(time_ms=5000) for _ in range(6)]
+        active = [self.submit(time_ms=1000) for _ in range(6)]
         self.running(active)
-        waiting = [self.submit(time_ms=5000) for _ in range(8)]
+        waiting = [self.submit(time_ms=1000) for _ in range(8)]
         with self.assertRaises(urllib.error.HTTPError) as error:
-            self.submit(time_ms=5000)
+            self.submit(time_ms=1000)
         self.assertEqual(error.exception.code, 429)
         error.exception.close()
         for job in waiting + active:
@@ -237,5 +239,5 @@ class PoolSmoke(Server):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 web/smoke.py web/target/release/chen-web")
+        raise SystemExit("usage: python3 web/smoke.py target/release/chen-web")
     unittest.main(argv=[sys.argv[0]], verbosity=2)

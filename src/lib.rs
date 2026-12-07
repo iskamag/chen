@@ -1,34 +1,20 @@
-//! Chen: a chess rules kernel, pluggable evaluation, and reproducible search.
+//! Chen: a self-contained Rust chess engine with Rainbow Radiance, Hybrid, and Tapered PVS.
+
 pub mod attacks;
 pub mod backend;
-pub mod codec;
-pub mod codec_policy;
 pub mod core;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod device;
-pub mod drowsy;
 pub mod eval;
-pub mod frontier;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod hip;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod hip_bounded;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod hip_root_pool;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod hip_root_retry;
-#[cfg(all(feature = "hip", target_os = "linux"))]
-pub mod neural;
+pub mod hybrid;
 pub mod opening;
-pub mod resident;
-pub mod rules;
+pub mod rainbow;
 pub mod search;
-pub mod selective;
 pub mod strength;
 pub mod tt;
-pub mod two_fidelity;
 
+pub use backend::{BackendKind, SearchBackend};
 pub use core::{Color, Move, Piece, Position, Undo, perft};
 pub use eval::{Evaluator, Material, Tapered};
+pub use hybrid::HybridSearch;
 pub use opening::{BookMove, OpeningBook};
+pub use rainbow::{RainbowEval, RainbowSearch, RainbowSearchStats, RainbowSpectrum};
 pub use search::{SearchConfig, SearchLimits, SearchResult, Searcher};

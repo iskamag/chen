@@ -149,6 +149,7 @@ pub fn evaluator(name: &str) -> Result<Box<dyn Evaluator>, String> {
     match name {
         "material" => Ok(Box::new(Material)),
         "tapered" => Ok(Box::new(Tapered)),
+        "rainbow" => Ok(Box::new(crate::rainbow::RainbowEval)),
         _ => Err(format!("unknown evaluator: {name}")),
     }
 }

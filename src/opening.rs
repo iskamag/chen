@@ -287,7 +287,6 @@ pub(crate) fn book_result(mv: BookMove) -> crate::SearchResult {
         stopped: false,
         hashfull: 0,
         book_move: Some(mv),
-        selective: None,
     }
 }
 

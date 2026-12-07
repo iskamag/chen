@@ -1,8 +1,8 @@
 # Public Chen checkpoint
 
 **https://iskamag.com/games/play-with-chen/** proxies through nginx on
-`iskamag.com` to this machine's native CPU server. Hybrid Chen is the default;
-Serious Chen and the experimental δ–θ Drowsy mood remain available. All use the same bounded request queue. The selected
+`iskamag.com` to this machine's native CPU server. Prism (`rainbow`) is the default;
+Classic (`hybrid`) and Scholar (`serious`) remain selectable. All share the same bounded request queue (`50–1000 ms` per move). The selected
 search time excludes queue wait. Six independent single-threaded searches can
 run at once; eight additional requests may wait. HTTP handling is separate.
 
@@ -26,8 +26,8 @@ strips the prefix before forwarding. The existing nginx HTTPS server includes
 To update the installed engine after committing and checking a new build:
 
 ```sh
-cargo build --release --manifest-path web/Cargo.toml
-install -m755 web/target/release/chen-web "$HOME/.local/share/chen-host/chen-web.next"
+cargo build --release --package chen-web --locked
+install -m755 target/release/chen-web "$HOME/.local/share/chen-host/chen-web.next"
 mv "$HOME/.local/share/chen-host/chen-web.next" "$HOME/.local/share/chen-host/chen-web"
 setsid rc-service --user chen-web restart
 ```

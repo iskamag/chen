@@ -1,0 +1,537 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 880 282" role="img" aria-labelledby="scene-title scene-desc" class="chen-pov-svg">
+  <title id="scene-title">Chen across the wooden chess table</title>
+  <desc id="scene-desc">First-person view across a warm wooden table facing Chen in three handcrafted costumes: Classic teahouse, Scholar night study, and Sun-Prism shrine.</desc>
+  <defs>
+    <!-- Continuous room wall & lighting gradients -->
+    <linearGradient id="wall-hybrid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1c14"/>
+      <stop offset="65%" stop-color="#3d271b"/>
+      <stop offset="100%" stop-color="#23150f"/>
+    </linearGradient>
+    <linearGradient id="wall-serious" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131f1b"/>
+      <stop offset="65%" stop-color="#1c2c26"/>
+      <stop offset="100%" stop-color="#111a16"/>
+    </linearGradient>
+    <linearGradient id="wall-rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#261d30"/>
+      <stop offset="55%" stop-color="#33232c"/>
+      <stop offset="100%" stop-color="#1d151b"/>
+    </linearGradient>
+
+    <linearGradient id="shoji-hybrid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fae0a6"/>
+      <stop offset="50%" stop-color="#eda963"/>
+      <stop offset="100%" stop-color="#c36f3f"/>
+    </linearGradient>
+    <linearGradient id="shoji-serious" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f353e"/>
+      <stop offset="55%" stop-color="#29484d"/>
+      <stop offset="100%" stop-color="#182a2f"/>
+    </linearGradient>
+    <linearGradient id="shoji-rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffebb0"/>
+      <stop offset="36%" stop-color="#f4b589"/>
+      <stop offset="70%" stop-color="#caa0d6"/>
+      <stop offset="100%" stop-color="#83becb"/>
+    </linearGradient>
+
+    <radialGradient id="lantern-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe5a6" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#ef9847" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ef9847" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp-halo" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#ffebb0" stop-opacity="0.58"/>
+      <stop offset="52%" stop-color="#6ac298" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#275c47" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun-flare-halo" cx="22%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#fff6cc" stop-opacity="0.60"/>
+      <stop offset="35%" stop-color="#f7bc6b" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#d489c9" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#6cc7d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="table-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#583b29"/>
+      <stop offset="45%" stop-color="#3d271b"/>
+      <stop offset="100%" stop-color="#261710"/>
+    </linearGradient>
+    <linearGradient id="table-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd99a" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#ffe1a8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffd99a" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- Refined painterly character gradients (authentic Touhou Chen warm chestnut hair + dark bakeneko ears/tails) -->
+    <linearGradient id="hair-main" x1="0.18" y1="0" x2="0.82" y2="1">
+      <stop offset="0%" stop-color="#a26b49"/>
+      <stop offset="52%" stop-color="#7c4c34"/>
+      <stop offset="100%" stop-color="#5a3424"/>
+    </linearGradient>
+    <linearGradient id="hair-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b3f2b"/>
+      <stop offset="100%" stop-color="#45271c"/>
+    </linearGradient>
+    <linearGradient id="fur-dark" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#664234"/>
+      <stop offset="58%" stop-color="#472c23"/>
+      <stop offset="100%" stop-color="#2e1c17"/>
+    </linearGradient>
+    <linearGradient id="skin-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#fff0d8"/>
+      <stop offset="75%" stop-color="#fce0bc"/>
+      <stop offset="100%" stop-color="#efc69c"/>
+    </linearGradient>
+    <linearGradient id="eye-iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3e2618"/>
+      <stop offset="52%" stop-color="#7b4926"/>
+      <stop offset="100%" stop-color="#dfa442"/>
+    </linearGradient>
+
+    <linearGradient id="cap-green" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#3c8e69"/>
+      <stop offset="65%" stop-color="#24664c"/>
+      <stop offset="100%" stop-color="#174737"/>
+    </linearGradient>
+    <linearGradient id="dress-red" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#dc5740"/>
+      <stop offset="60%" stop-color="#be3b31"/>
+      <stop offset="100%" stop-color="#922624"/>
+    </linearGradient>
+    <linearGradient id="scholar-cardigan" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2e6752"/>
+      <stop offset="65%" stop-color="#1f4c3d"/>
+      <stop offset="100%" stop-color="#133328"/>
+    </linearGradient>
+    <linearGradient id="prism-cloak" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#3b467a"/>
+      <stop offset="55%" stop-color="#272e57"/>
+      <stop offset="100%" stop-color="#181c38"/>
+    </linearGradient>
+    <linearGradient id="prism-beam" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#ff857a" stop-opacity="0.54"/>
+      <stop offset="28%" stop-color="#ffd270" stop-opacity="0.50"/>
+      <stop offset="56%" stop-color="#79e0c1" stop-opacity="0.44"/>
+      <stop offset="82%" stop-color="#87b6f7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#c994f0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="prism-gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="46%" stop-color="#9debe8"/>
+      <stop offset="100%" stop-color="#d7a6f8"/>
+    </linearGradient>
+    <linearGradient id="scene-vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#100906" stop-opacity="0.22"/>
+      <stop offset="20%" stop-color="#100906" stop-opacity="0"/>
+      <stop offset="84%" stop-color="#100906" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#100906" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== 1. CONTINUOUS ATMOSPHERIC ROOM BACKDROPS ==================== -->
+  <!-- CLASSIC: Continuous Sunset Shoji Veranda (no dark mugshot box behind Chen!) -->
+  <g class="bg-layer bg-hybrid">
+    <rect width="880" height="320" fill="url(#wall-hybrid)"/>
+    <!-- Continuous shoji sliding screens across the whole back wall -->
+    <rect x="28" y="34" width="824" height="236" rx="3" fill="url(#shoji-hybrid)" opacity="0.88"/>
+    <!-- Warm translucent center fusuma screen so Chen stands out softly with warm backlit aura -->
+    <rect x="266" y="34" width="348" height="236" fill="#3a2318" opacity="0.52"/>
+    <!-- Delicate autumn maple silhouettes across left & right shoji -->
+    <path d="M36 146c44-20 88-28 138-25m-84 12c16-20 34-34 54-40m28 34c20-12 42-14 62-6" fill="none" stroke="#8b3f22" stroke-width="3.5" stroke-linecap="round" opacity="0.26"/>
+    <path d="M114 106l9-12 7 13-13 5zm52-8l12-10 4 14-14 2zm36 22l11-8 5 13-14 2z" fill="#8b3f22" opacity="0.24"/>
+    <path d="M844 108c-42 16-84 30-128 46m76-28c-16-16-32-28-50-34" fill="none" stroke="#8b3f22" stroke-width="3.5" stroke-linecap="round" opacity="0.22"/>
+    <path d="M760 106l-10-12-6 14 14 3zm-52 34l-12-8-4 14 14 2z" fill="#8b3f22" opacity="0.22"/>
+    <!-- Continuous cedar timber transom beam & kumiko lattice -->
+    <g stroke="#3a2316" fill="none">
+      <line x1="0" y1="34" x2="880" y2="34" stroke-width="10"/>
+      <path d="M98 34v236M182 34v236M266 34v236M614 34v236M698 34v236M782 34v236" stroke-width="3.2"/>
+      <path d="M28 96h238M28 158h238M28 220h238M614 96h238M614 158h238M614 220h238" stroke-width="3.2"/>
+      <line x1="266" y1="34" x2="266" y2="270" stroke-width="7"/>
+      <line x1="614" y1="34" x2="614" y2="270" stroke-width="7"/>
+    </g>
+    <!-- Soft lantern halo behind Chen + hanging lantern left -->
+    <circle cx="440" cy="148" r="175" fill="url(#lantern-halo)" opacity="0.58"/>
+    <g class="lantern-sway">
+      <circle cx="142" cy="102" r="105" fill="url(#lantern-halo)"/>
+      <line x1="142" y1="0" x2="142" y2="56" stroke="#24150e" stroke-width="2.5"/>
+      <rect x="128" y="54" width="28" height="8" rx="3" fill="#2b1a12"/>
+      <ellipse cx="142" cy="94" rx="31" ry="35" fill="#fde4a6" stroke="#4c2c1a" stroke-width="2.8"/>
+      <path d="M113 80q29 8 58 0M111 94q31 8 62 0M115 108q27 7 54 0" fill="none" stroke="#d5873e" stroke-width="1.6" opacity="0.65"/>
+      <rect x="130" y="125" width="24" height="7" rx="2.5" fill="#2b1a12"/>
+      <path d="M142 132v17m-4-15-2 14m8-14 2 14" stroke="#c34232" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- SCHOLAR: Continuous Rainy Night Study -->
+  <g class="bg-layer bg-serious">
+    <rect width="880" height="320" fill="url(#wall-serious)"/>
+    <rect x="28" y="34" width="238" height="236" fill="url(#shoji-serious)"/>
+    <rect x="614" y="34" width="238" height="236" fill="url(#shoji-serious)"/>
+    <!-- Subtle twilight rain streaks -->
+    <g stroke="#a2cfc9" stroke-width="1.3" stroke-linecap="round" opacity="0.28">
+      <path d="M72 54l-8 24M128 46l-9 26M196 64l-8 22M88 128l-9 26M172 118l-8 24M224 166l-8 22M64 198l-8 24M144 202l-8 22"/>
+      <path d="M652 54l-8 24M728 48l-9 26M802 68l-8 22M682 132l-9 26M756 124l-8 24M816 176l-8 24M648 206l-8 22"/>
+    </g>
+    <!-- Continuous timber paneling & bookshelves -->
+    <g stroke="#293c34" fill="none">
+      <line x1="0" y1="34" x2="880" y2="34" stroke-width="10"/>
+      <path d="M147 34v236M28 152h238M733 34v236M614 152h238" stroke-width="4.5"/>
+      <line x1="266" y1="34" x2="266" y2="270" stroke-width="7"/>
+      <line x1="614" y1="34" x2="614" y2="270" stroke-width="7"/>
+    </g>
+    <!-- Bookshelves gently receding behind Chen -->
+    <g opacity="0.55">
+      <rect x="276" y="106" width="328" height="6" fill="#2c2018"/>
+      <rect x="286" y="68" width="14" height="38" rx="1.5" fill="#6f362d"/>
+      <rect x="302" y="74" width="12" height="32" rx="1.5" fill="#3a6650"/>
+      <rect x="316" y="64" width="16" height="42" rx="1.5" fill="#8b6534"/>
+      <rect x="334" y="72" width="13" height="34" rx="1.5" fill="#46576b"/>
+      <rect x="530" y="66" width="15" height="40" rx="1.5" fill="#7c3e34"/>
+      <rect x="547" y="74" width="12" height="32" rx="1.5" fill="#2f5f4d"/>
+      <rect x="561" y="68" width="17" height="38" rx="1.5" fill="#8a6d3b"/>
+      <rect x="580" y="76" width="11" height="30" rx="1.5" fill="#524136"/>
+    </g>
+    <circle cx="156" cy="204" r="145" fill="url(#lamp-halo)"/>
+    <circle cx="440" cy="156" r="170" fill="url(#lamp-halo)" opacity="0.48"/>
+  </g>
+
+  <!-- SUN-PRISM: Continuous Golden-Hour Stained-Glass Shrine -->
+  <g class="bg-layer bg-rainbow">
+    <rect width="880" height="320" fill="url(#wall-rainbow)"/>
+    <rect x="28" y="34" width="824" height="236" rx="3" fill="url(#shoji-rainbow)" opacity="0.86"/>
+    <rect x="266" y="34" width="348" height="236" fill="#241a2b" opacity="0.60"/>
+    <g stroke="#3d2b3b" fill="none">
+      <line x1="0" y1="34" x2="880" y2="34" stroke-width="10"/>
+      <path d="M107 34v236M186 34v236M28 112h238M28 190h238M694 34v236M773 34v236M614 112h238M614 190h238" stroke-width="3.2"/>
+      <line x1="266" y1="34" x2="266" y2="270" stroke-width="7"/>
+      <line x1="614" y1="34" x2="614" y2="270" stroke-width="7"/>
+    </g>
+    <rect width="880" height="320" fill="url(#sun-flare-halo)"/>
+    <!-- Diagonal stained-glass sunbeams -->
+    <g class="prism-rays" opacity="0.20">
+      <polygon points="62,34 166,34 456,295 304,295" fill="#ffd98a"/>
+      <polygon points="136,34 206,34 548,295 442,295" fill="#f79bb4"/>
+      <polygon points="190,34 242,34 636,295 540,295" fill="#82dce0"/>
+      <polygon points="224,34 260,34 708,295 626,295" fill="#bc98f5"/>
+    </g>
+    <!-- Soft optical lens-flare bokeh rings -->
+    <g fill="none" stroke-width="1.8" opacity="0.34">
+      <circle cx="146" cy="86" r="22" stroke="#fff2b5"/>
+      <circle cx="232" cy="122" r="13" stroke="#f7a8be"/>
+      <circle cx="302" cy="154" r="8" stroke="#8de4e8"/>
+      <circle cx="654" cy="96" r="18" stroke="#d5b3ff"/>
+      <circle cx="732" cy="134" r="10" stroke="#ffe194"/>
+    </g>
+  </g>
+
+  <!-- Subtle floating warm dust motes -->
+  <g class="motes" fill="#ffe7b0" opacity="0.42">
+    <circle class="mote m1" cx="212" cy="128" r="2"/>
+    <circle class="mote m2" cx="312" cy="82" r="1.5"/>
+    <circle class="mote m3" cx="590" cy="98" r="2.1"/>
+    <circle class="mote m4" cx="678" cy="162" r="1.6"/>
+    <circle class="mote m5" cx="262" cy="204" r="1.4"/>
+    <circle class="mote m6" cx="546" cy="68" r="1.4"/>
+  </g>
+
+  <!-- ==================== 2. WOODEN TABLE SURFACE ==================== -->
+  <path d="M0 268 L880 268 L880 320 L0 320 Z" fill="url(#table-wood)"/>
+  <path d="M0 268 L880 268 L880 288 L0 288 Z" fill="url(#table-sheen)"/>
+  <line x1="0" y1="268" x2="880" y2="268" stroke="#7c583e" stroke-width="2"/>
+  <path d="M24 294q210 5 420-2t412 3" fill="none" stroke="#1e110a" stroke-width="1.4" opacity="0.42"/>
+
+  <!-- Soft contact shadow under Chen on the wooden table -->
+  <ellipse cx="440" cy="276" rx="124" ry="11" fill="#120905" opacity="0.48"/>
+
+  <!-- ==================== 3. REFINED, GRACEFUL CHEN (CENTERED AT cx = 440) ==================== -->
+  <g class="chen-rig" stroke="#2f1e18" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Graceful asymmetric S-curved bakeneko twin tails (dark espresso-chestnut with cream tips) -->
+    <g class="tail tail-left">
+      <path d="M388 256c-38 2-66-14-76-40-8-21-2-45 14-56 12-8 27-4 32 7 5 11-2 23-13 24 8 8 9 20 17 29 9 11 22 17 36 20z" fill="url(#fur-dark)" stroke-width="3.2"/>
+      <path d="M317 166c8-10 21-12 31-5-5 3-8 8-8 14-8-4-16-5-23-9z" fill="#f7ebd6" stroke="none"/>
+      <path d="M314 198l12-6m-4 20 14-7" fill="none" stroke="#2c1a15" stroke-width="3" opacity="0.6"/>
+    </g>
+    <g class="tail tail-right">
+      <path d="M492 258c42 4 76-8 88-32 10-20 4-42-11-50-12-6-26-1-29 10-3 10 4 20 14 21-7 9-12 18-24 25-12 7-26 10-40 12z" fill="url(#fur-dark)" stroke-width="3.2"/>
+      <path d="M572 180c-7-9-19-11-28-4 5 3 8 8 8 14 7-4 14-5 20-10z" fill="#f7ebd6" stroke="none"/>
+      <path d="M574 208l-12-5m3 18-13-6" fill="none" stroke="#2c1a15" stroke-width="3" opacity="0.6"/>
+    </g>
+
+    <!-- Short, fluffy, choppy chin-length Touhou Chen back-bob (graceful curved anime tufts flaring at jaw height, leaving neck & collar open!) -->
+    <g class="chen-head-back">
+      <path d="M378 86c-14 14-21 34-19 56-3 7-7 13-11 16 7 2 13 1 18-1-4 8-8 14-14 18 10 3 19 1 26-3-1 6-1 10 0 13 9-1 16-4 22-8 10 5 24 7 40 7s30-2 40-7c6 4 13 7 22 8 1-3 1-7 0-13 7 4 16 6 26 3-6-4-10-10-14-18 5 2 11 3 18 1-4-3-8-9-11-16 2-22-5-42-19-56z" fill="url(#hair-deep)" stroke-width="3"/>
+    </g>
+
+    <!-- Neck (cleanly connects shoulders/collar to head) -->
+    <path d="M428 168h24v28h-24z" fill="#f3cfa6" stroke-width="2.8"/>
+    <path d="M428 175q12 9 24 0" fill="none" stroke="#d8a67b" stroke-width="3" opacity="0.65"/>
+
+    <!-- ---- COSTUME 1: CLASSIC (Red pinafore + cream blouse + crisp checkerboard collar + gold bow) ---- -->
+    <g class="costume costume-hybrid">
+      <!-- Natural sloped shoulders & cream puff sleeves flowing smoothly into arms -->
+      <path d="M394 190c-22 6-38 22-46 52l-10 28 32 4 14-30z" fill="#fff3dc" stroke-width="3.2"/>
+      <path d="M486 190c22 6 38 22 46 52l10 28-32 4-14-30z" fill="#fff3dc" stroke-width="3.2"/>
+      <!-- Subtle sleeve folds -->
+      <path d="M358 232q12 6 22 0M522 232q-12 6-22 0" fill="none" stroke="#d8c3a0" stroke-width="2"/>
+      <!-- Vermilion pinafore torso -->
+      <path d="M394 190c-14 16-22 46-24 84h140c-2-38-10-68-24-84l-26-7h-40z" fill="url(#dress-red)" stroke-width="3.2"/>
+      <!-- Center placket & pinafore pleats -->
+      <line x1="440" y1="214" x2="440" y2="274" stroke="#852220" stroke-width="2.2"/>
+      <path d="M406 204l-6 68M474 204l6 68" stroke="#992927" stroke-width="1.8" opacity="0.5"/>
+      <!-- Crisp Peter Pan checkerboard collar (100% visible below her chin!) -->
+      <path d="M402 187l20 24 18-13 18 13 20-24-16-6c-14 6-30 6-44 0z" fill="#fff4df" stroke-width="2.8"/>
+      <path d="M408 186l9 9 9-7-10-4zm15 22 9-6-7-9-6 2zm51-20-9 9-8-10 5-4zm-19 20-9-6 7-9 10 4z" fill="#273e36" stroke="none"/>
+      <!-- Warm gold bow at throat -->
+      <path d="M432 206l-18-7-5 12 18 4m26-9 18-7 5 12-18 4" fill="#e9bc59" stroke-width="2.4"/>
+      <path d="M436 212l-8 19 8-3 4-15m4-1 8 19-8-3-4-15" fill="#dba43f" stroke-width="2.2"/>
+      <circle cx="440" cy="208" r="5.5" fill="#f5ce70" stroke-width="2.4"/>
+      <!-- Tiny embroidered gold crown -->
+      <path d="M469 234l3 10h14l3-10-6 3-4-5-4 5z" fill="#fae0aa" stroke="none"/>
+      <path d="M473 247h12" stroke="#fae0aa" stroke-width="1.8"/>
+    </g>
+
+    <!-- ---- COSTUME 2: SCHOLAR (Tailored emerald cardigan + ivory shirt + burgundy knit tie + rook pin) ---- -->
+    <g class="costume costume-serious">
+      <!-- Tailored emerald sleeves flowing smoothly into cuffs -->
+      <path d="M394 190c-22 6-38 22-46 52l-10 28 32 4 14-30z" fill="url(#scholar-cardigan)" stroke-width="3.2"/>
+      <path d="M486 190c22 6 38 22 46 52l10 28-32 4-14-30z" fill="url(#scholar-cardigan)" stroke-width="3.2"/>
+      <!-- Ivory shirt cuffs peeking out -->
+      <path d="M342 262l28 4-3 8-28-4zM538 262l-28 4 3 8 28-4z" fill="#fbf2de" stroke-width="2.2"/>
+      <!-- Tailored cardigan body -->
+      <path d="M394 190c-14 16-22 46-24 84h140c-2-38-10-68-24-84l-26-7h-40z" fill="url(#scholar-cardigan)" stroke-width="3.2"/>
+      <!-- Ivory shirt V-neck & neat pointed collar -->
+      <path d="M412 184l28 60 28-60z" fill="#fbf2de" stroke-width="2.6"/>
+      <path d="M412 184l15 15 13-8 13 8 15-15" fill="#fff8ea" stroke-width="2.4"/>
+      <!-- Burgundy & gold striped scholar tie -->
+      <path d="M434 192h12l-2 9 6 34-10 10-10-10 6-34z" fill="#8f2d34" stroke-width="2.4"/>
+      <path d="M435 209l10-3.5m-12 13.5 14-4.5m-15 15 16-5" stroke="#e9bf64" stroke-width="2"/>
+      <!-- Cream cardigan piping & brass buttons -->
+      <path d="M407 187l30 62M473 187l-30 62" fill="none" stroke="#dcc698" stroke-width="2.6"/>
+      <circle cx="428" cy="256" r="3.5" fill="#e8bd63" stroke-width="1.8"/>
+      <circle cx="452" cy="256" r="3.5" fill="#e8bd63" stroke-width="1.8"/>
+      <!-- Brass rook lapel badge -->
+      <circle cx="479" cy="226" r="10" fill="#17382c" stroke="#d9ae58" stroke-width="2"/>
+      <path d="M474.5 220.5h9v3h-1.5v7h1.5v2.5h-9v-2.5h1.5v-7h-1.5z" fill="#f3cd78" stroke="none"/>
+    </g>
+
+    <!-- ---- COSTUME 3: SUN-PRISM (Indigo shrine haori + gold sun embroidery + crystal prism clasp) ---- -->
+    <g class="costume costume-rainbow">
+      <!-- Graceful wide kimono/haori sleeves -->
+      <path d="M394 190c-26 9-44 30-54 80h40l14-42z" fill="url(#prism-cloak)" stroke-width="3.2"/>
+      <path d="M486 190c26 9 44 30 54 80h-40l-14-42z" fill="url(#prism-cloak)" stroke-width="3.2"/>
+      <!-- Cream inner shrine robe & gold obi -->
+      <path d="M396 190c-12 16-20 46-22 84h132c-2-38-10-68-22-84l-26-7h-36z" fill="#faf0dd" stroke-width="3"/>
+      <path d="M414 185l26 42 26-42" fill="none" stroke="#cc9d4f" stroke-width="3.4"/>
+      <rect x="410" y="250" width="60" height="22" fill="#d99f4c" stroke-width="2.4"/>
+      <line x1="412" y1="261" x2="468" y2="261" stroke="#fff2ca" stroke-width="1.8"/>
+      <!-- Indigo haori panels over shoulders -->
+      <path d="M394 189c-14 16-22 46-24 85h46l11-78-11-9z" fill="url(#prism-cloak)" stroke-width="3"/>
+      <path d="M486 189c14 16 22 46 24 85h-46l-11-78 11-9z" fill="url(#prism-cloak)" stroke-width="3"/>
+      <!-- Gold sun-ray trim -->
+      <path d="M423 190l-10 84M457 190l10 84" fill="none" stroke="#f2ca70" stroke-width="2.5"/>
+      <path d="M398 226l10-3m-13 15 11-3M482 226l-10-3m13 15-11-3" stroke="#f2ca70" stroke-width="1.8" opacity="0.85"/>
+      <!-- Glowing faceted triangular prism clasp + soft refracted light onto robe -->
+      <line x1="418" y1="210" x2="462" y2="210" stroke="#f2ca70" stroke-width="2.8"/>
+      <polygon points="440,196 454,220 426,220" fill="url(#prism-gem)" stroke-width="2.6"/>
+      <polygon points="440,200 448,217 438,217" fill="#ffffff" opacity="0.65" stroke="none"/>
+      <polygon points="440,222 456,250 424,250" fill="url(#prism-beam)" opacity="0.52" stroke="none"/>
+    </g>
+
+    <!-- ---- GRACEFUL RESTING HANDS ON WOODEN TABLE (connected naturally to forearms!) ---- -->
+    <g class="chen-hands">
+      <!-- Left resting hand -->
+      <path d="M340 264c4-4 14-5 24-3 10 2 18 7 18 12 0 4-6 7-18 7-13 0-24-4-26-10-1-2 0-4 2-6z" fill="url(#skin-grad)" stroke-width="2.8"/>
+      <path d="M366 266c5 2 6 7 2 10m8-8c4 2 4 6 1 9" fill="none" stroke="#cfa178" stroke-width="1.6"/>
+      <!-- Right resting hand -->
+      <path d="M540 264c-4-4-14-5-24-3-10 2-18 7-18 12 0 4 6 7 18 7 13 0 24-4 26-10 1-2 0-4-2-6z" fill="url(#skin-grad)" stroke-width="2.8"/>
+      <path d="M514 266c-5 2-6 7-2 10m-8-8c-4 2-4 6-1 9" fill="none" stroke="#cfa178" stroke-width="1.6"/>
+    </g>
+
+    <!-- ---- HEAD, EARS, HAIR, EXPRESSIVE EYES & COSTUME HEADWEAR ---- -->
+    <g class="chen-head">
+      <!-- Fluffy Touhou bakeneko cat ears (dark espresso-chestnut, cream inner fluff, gold hoop earring visible in all 3 costumes!) -->
+      <g class="ear ear-left">
+        <path d="M375 99c-14-20-17-44-12-66 23 7 40 21 51 40z" fill="url(#fur-dark)" stroke-width="3.2"/>
+        <path d="M371 45l7 42 22-16z" fill="#e5b092" stroke="none"/>
+        <path d="M370 76l11-4-4 8 12-3-5 10 9-2-14 10z" fill="#fbf0dc" stroke="none"/>
+      </g>
+      <g class="ear ear-right">
+        <path d="M505 99c14-20 17-44 12-66-23 7-40 21-51 40z" fill="url(#fur-dark)" stroke-width="3.2"/>
+        <path d="M509 45l-7 42-22-16z" fill="#e5b092" stroke="none"/>
+        <path d="M510 76l-11-4 4 8-12-3 5 10-9-2 14 10z" fill="#fbf0dc" stroke="none"/>
+        <!-- Iconic Touhou Chen gold hoop earring pierced through her left cat ear (visible above all 3 caps!) -->
+        <ellipse cx="517.5" cy="48.5" rx="5.8" ry="3.2" transform="rotate(24 517.5 48.5)" fill="none" stroke="#f0c156" stroke-width="2.6"/>
+      </g>
+
+      <!-- Face contour (natural anime-storybook chin & cheeks) -->
+      <path d="M389 102c-4 26 2 46 15 61 11 12 23 18 36 18s25-6 36-18c13-15 19-35 15-61z" fill="url(#skin-grad)" stroke-width="3"/>
+
+      <!-- Soft rosy blush -->
+      <ellipse cx="403" cy="148" rx="9.5" ry="4.4" fill="#ef967e" stroke="none" opacity="0.62"/>
+      <ellipse cx="477" cy="148" rx="9.5" ry="4.4" fill="#ef967e" stroke="none" opacity="0.62"/>
+
+      <!-- Eyebrows -->
+      <path class="brow" d="M403 124c6-5.5 17-5.5 23-1m28 0c6-4.5 17-4.5 23 1" fill="none" stroke="#4f2d1f" stroke-width="2.6"/>
+
+      <!-- Expressive warm golden-amber eyes -->
+      <g class="chen-eyes eyes-open">
+        <!-- Upper lash curves -->
+        <path d="M402 132c5-6 18-6 23 0M455 132c5-6 18-6 23 0" fill="none" stroke="#2c1b15" stroke-width="3.4"/>
+        <!-- Irises -->
+        <ellipse cx="414" cy="137" rx="8.5" ry="11" fill="url(#eye-iris)" stroke="#2c1b15" stroke-width="1.6"/>
+        <ellipse cx="466" cy="137" rx="8.5" ry="11" fill="url(#eye-iris)" stroke="#2c1b15" stroke-width="1.6"/>
+        <!-- Pupils -->
+        <ellipse cx="414" cy="136.5" rx="3.4" ry="5" fill="#251610" stroke="none"/>
+        <ellipse cx="466" cy="136.5" rx="3.4" ry="5" fill="#251610" stroke="none"/>
+        <!-- Warm gold lower iris glow -->
+        <path d="M408 143q6 4.5 12 0M460 143q6 4.5 12 0" fill="none" stroke="#f7cf6c" stroke-width="2.4" opacity="0.9"/>
+        <!-- Crisp specular catchlights -->
+        <circle cx="410.5" cy="132" r="2.8" fill="#fffaf0" stroke="none"/>
+        <circle cx="462.5" cy="132" r="2.8" fill="#fffaf0" stroke="none"/>
+        <circle cx="417.5" cy="141" r="1.3" fill="#fff6de" stroke="none" opacity="0.8"/>
+        <circle cx="469.5" cy="141" r="1.3" fill="#fff6de" stroke="none" opacity="0.8"/>
+      </g>
+      <!-- Happy curved ^ ^ eyes for pounce & win -->
+      <g class="eyes-happy" fill="none" stroke="#2f1e18" stroke-width="3.6">
+        <path d="M403 140q11-12 22 0"/>
+        <path d="M455 140q11-12 22 0"/>
+      </g>
+
+      <!-- Delicate nose & reactive mouths -->
+      <path d="M438.5 151l1.5 1.8 1.5-1.8" fill="none" stroke="#b97556" stroke-width="2"/>
+      <path class="mouth mouth-smile" d="M429 161q5.5 6.5 11 0 5.5 6.5 11 0" fill="none" stroke-width="2.6"/>
+      <path class="mouth mouth-think" d="M434 162q6-2.5 12 0" fill="none" stroke-width="2.6"/>
+      <path class="mouth mouth-grin" d="M429 160q5.5 7 11 0 5.5 7 11 0M434 164q6 7 12 0" fill="#e98476" stroke-width="2.4"/>
+
+      <!-- Authentic Touhou Chen front hair: soft feathery layered bangs + graceful curved cheek locks (tucked snugly under cap!) -->
+      <path d="M377 83h126c11 13 15 32 10 53-3 14-10 25-21 31 4-11 5-23 3-35-1-6-3-12-6-17-3 6-6 10-11 13l1-12c-5 7-11 11-18 13l0-15c-5 11-11 18-19 20-3-6-4-12-3-19-6 9-12 15-19 16l1-15c-6 7-12 11-19 11l2-11c-5 4-9 9-12 15-3 12-2 24 2 35-11-6-18-17-21-31-5-21-1-40 10-53z" fill="url(#hair-main)" stroke-width="2.9"/>
+      <!-- Soft sunlit chestnut sheen & delicate layered strand flow -->
+      <path d="M398 103q14-4 28-1M448 102q15-3 28 2" fill="none" stroke="#e4b892" stroke-width="2.2" opacity="0.44"/>
+      <path d="M385 119c-4 13-3 25 2 35M495 119c4 13 3 25-2 35M438 102c-2 8-2 15 0 21" fill="none" stroke="#4a281c" stroke-width="1.6" opacity="0.44"/>
+
+      <!-- Scholar costume: sleek thin brass-wire round spectacles (aligned cleanly to eyes!) -->
+      <g class="costume costume-serious" fill="none">
+        <circle cx="414" cy="137" r="14.5" fill="#fff9e6" fill-opacity="0.14" stroke="#cda052" stroke-width="2.1"/>
+        <circle cx="466" cy="137" r="14.5" fill="#fff9e6" fill-opacity="0.14" stroke="#cda052" stroke-width="2.1"/>
+        <path d="M428.5 136q11.5-3.5 23 0M399.5 135l-11-3M480.5 135l11-3" stroke="#cda052" stroke-width="2.1"/>
+        <path d="M405 130l5-4M457 130l5-4" stroke="#ffffff" stroke-width="1.8" opacity="0.52"/>
+      </g>
+
+      <!-- ---- COSTUME HEADWEAR (snugly seated right on her fluffy chestnut hair crown!) ---- -->
+      <!-- 1. Classic Touhou green ruffled mob cap + gold chess crown + dangling knight charm -->
+      <g class="costume costume-hybrid">
+        <path d="M373 88c-4-21 9-36 30-41 13-11 31-15 47-9 18-6 36-1 47 9 20 5 29 20 24 41-18 10-42 12-74 10-32 2-56 0-74-10z" fill="url(#cap-green)" stroke-width="3.2"/>
+        <!-- Soft pleated Touhou mob-cap frill rim hugging her bangs -->
+        <path d="M379 82c16 6 38 8 61 8s45-2 61-8l7 13c-11 6-22 3-31 7-11 4-23 0-37 2-14-2-26 2-37-2-9-4-20-1-31-7z" fill="#235e46" stroke-width="2.9"/>
+        <path d="M394 87c24 5 68 5 92 0" fill="none" stroke="#76b884" stroke-width="2"/>
+        <path d="M422 61l4 15h28l4-15-9 6-9-10-9 10z" fill="#ebb956" stroke-width="2.2"/>
+        <circle cx="422" cy="58.5" r="2.8" fill="#fae095" stroke-width="1.6"/>
+        <circle cx="440" cy="54" r="3.3" fill="#fae095" stroke-width="1.6"/>
+        <circle cx="458" cy="58.5" r="2.8" fill="#fae095" stroke-width="1.6"/>
+        <!-- Dangling gold knight charm -->
+        <path d="M506 89l-3 9" stroke="#e9ba58" stroke-width="3.2"/>
+        <path d="M498 97l15 3.5-6 27-15-3.5z" fill="#ecc064" stroke-width="2.4"/>
+        <path d="M500 119l2.5-6-5-1 1.5-5.5 5-3.5 3.5 4-1 4-1 8z" fill="#2a4e3c" stroke="none"/>
+      </g>
+
+      <!-- 2. Scholar dark-pine wool beret + gold piping + tiny rook badge -->
+      <g class="costume costume-serious">
+        <path d="M374 86c-5-21 13-39 46-44 31-4 72 2 87 19 10 11 7 23-5 29-29 13-99 12-128-4z" fill="#1e4b3c" stroke-width="3.2"/>
+        <path d="M382 82c31 11 91 11 122-2l5 12c-31 13-99 13-132 0z" fill="#15352a" stroke-width="2.8"/>
+        <path d="M439 42l3-8" stroke="#2f1e18" stroke-width="3.4"/>
+        <path d="M396 88c27 6 70 6 97 0" fill="none" stroke="#d8ae58" stroke-width="2"/>
+        <circle cx="478" cy="75" r="8" fill="#8f2d34" stroke-width="2.2"/>
+        <path d="M474.5 71.5h7v2.4h-1.2v4.3h1.2v1.8h-7v-1.8h1.2v-4.3h-1.2z" fill="#f6d583" stroke="none"/>
+      </g>
+
+      <!-- 3. Sun-Prism indigo shrine cap + golden sunburst pin + crystal drop -->
+      <g class="costume costume-rainbow">
+        <path d="M375 86c-4-20 8-35 28-40 13-12 30-16 45-10 18-6 36 0 47 10 19 5 26 19 21 40-17 9-38 11-70 9-32 2-54 0-71-9z" fill="#273259" stroke-width="3.2"/>
+        <path d="M386 80c29 8 87 8 116-1l7 15c-27 13-97 13-131 0z" fill="#f7ebd4" stroke-width="2.8"/>
+        <path d="M396 86c23 4 69 4 92 0" fill="none" stroke="#e9ba5d" stroke-width="2"/>
+        <circle cx="440" cy="66" r="8" fill="#f7cb63" stroke-width="2"/>
+        <g stroke="#f7cb63" stroke-width="2">
+          <path d="M440 51v4.5M440 77v4.5M425 66h4.5M450.5 66h4.5M429.5 56l3 3M450.5 56l-3 3M429.5 76l3-3M450.5 76l-3-3"/>
+        </g>
+        <path d="M505 89l-2.5 9" stroke="#f0c76e" stroke-width="2.8"/>
+        <polygon points="502.5,98 511,114 502.5,128 494,114" fill="url(#prism-gem)" stroke-width="2.2"/>
+      </g>
+
+      <!-- Reactive emotion cues -->
+      <g class="cue cue-sparkle" fill="#ffe282" stroke="none">
+        <path d="M352 104l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/>
+        <path d="M518 96l3.5-8 3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5z"/>
+      </g>
+      <g class="cue cue-check" fill="#f5b856" stroke="#2f1e18" stroke-width="2.2">
+        <rect x="514" y="84" width="9" height="22" rx="4"/>
+        <circle cx="518.5" cy="114" r="4.2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 4. COZY TABLETOP PROPS (SWAPPED PER COSTUME) ==================== -->
+  <!-- Classic props: steaming celadon teacup + wooden pawn + taiyaki saucer -->
+  <g class="props props-hybrid" stroke="#2f1e18" stroke-linecap="round" stroke-linejoin="round">
+    <g class="steam" fill="none" stroke="#fff0d1" stroke-width="2" opacity="0.48">
+      <path class="steam-1" d="M180 232c-4-9 5-16 0-24"/>
+      <path class="steam-2" d="M190 229c4-9-4-15 2-23"/>
+    </g>
+    <ellipse cx="185" cy="274" rx="26" ry="6.5" fill="#2c1a12" stroke-width="2.5"/>
+    <path d="M164 240h42l-3.5 28c-2 5-33 5-35 0z" fill="#6d9c82" stroke-width="2.8"/>
+    <ellipse cx="185" cy="240" rx="21" ry="5" fill="#9bc2a4" stroke-width="2.4"/>
+    <ellipse cx="185" cy="240" rx="15" ry="3.2" fill="#5b8453" stroke="none"/>
+    <g transform="translate(232 238)">
+      <ellipse cx="12" cy="36" rx="11" ry="3.2" fill="#150b07" opacity="0.38" stroke="none"/>
+      <circle cx="12" cy="10" r="6" fill="#f6e6c5" stroke-width="2.4"/>
+      <path d="M8 16h8l-1.5 9 4.5 9H5l4.5-9z" fill="#f6e6c5" stroke-width="2.4"/>
+      <rect x="3.5" y="32" width="17" height="3.5" rx="1.5" fill="#e5cca0" stroke-width="2"/>
+    </g>
+    <ellipse cx="702" cy="274" rx="38" ry="8.5" fill="#efe2c8" stroke-width="2.6"/>
+    <ellipse cx="702" cy="273" rx="26" ry="4.8" fill="#dfd0b2" stroke="none"/>
+    <path d="M682 268c10-11 27-10 37-2l9-5-2.5 8.5 2.5 7.5-9-4.5c-11 8-27 8-37-4.5z" fill="#d98b43" stroke-width="2.4"/>
+    <circle cx="691" cy="267" r="1.6" fill="#3a2315" stroke="none"/>
+  </g>
+
+  <!-- Scholar props: emerald banker's lamp + stoneware mug + pocket chess notebook -->
+  <g class="props props-serious" stroke="#182722" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="128" cy="274" rx="32" ry="7.5" fill="#9f793a" stroke-width="2.6"/>
+    <path d="M128 270v-62c0-9 7-14 16-14h10" fill="none" stroke="#c89f4f" stroke-width="5.5"/>
+    <path d="M120 194c13-13 48-13 60 0l7 20h-74z" fill="#2e8d64" stroke-width="3"/>
+    <path d="M127 194c13-7 34-7 46 0" fill="none" stroke="#85dcb1" stroke-width="2.4" opacity="0.72"/>
+    <ellipse cx="150" cy="216" rx="28" ry="5.5" fill="#fff0b3" stroke="none" opacity="0.80"/>
+    <g class="steam" fill="none" stroke="#dfeee6" stroke-width="2" opacity="0.44">
+      <path class="steam-1" d="M210 236c-3-8 4-15 0-22"/>
+      <path class="steam-2" d="M219 233c3-8-3-14 1.5-21"/>
+    </g>
+    <path d="M198 244h34v28c0 4.5-34 4.5-34 0z" fill="#41342c" stroke-width="2.6"/>
+    <path d="M232 250c9 0 9 16 0 16" fill="none" stroke="#41342c" stroke-width="3.4"/>
+    <ellipse cx="215" cy="244" rx="17" ry="4.2" fill="#5e493b" stroke-width="2.4"/>
+    <path d="M654 268l56-10 28 14-56 11z" fill="#6d2c32" stroke-width="2.6"/>
+    <path d="M660 265l52-9 23 11-52 10z" fill="#f5ead4" stroke-width="2"/>
+    <line x1="666" y1="278" x2="736" y2="262" stroke="#d6aa54" stroke-width="3.2"/>
+  </g>
+
+  <!-- Prism props: glass optical triangular prism + rainbow spectrum ribbon + amber glass tea bowl -->
+  <g class="props props-rainbow" stroke="#242742" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="204,258 310,276 310,292 194,274" fill="url(#prism-beam)" stroke="none"/>
+    <line x1="126" y1="210" x2="178" y2="255" stroke="#ffe599" stroke-width="3.6" opacity="0.65"/>
+    <ellipse cx="184" cy="276" rx="27" ry="5.8" fill="#140c18" opacity="0.44" stroke="none"/>
+    <polygon points="184,228 210,274 158,274" fill="url(#prism-gem)" fill-opacity="0.82" stroke-width="2.8"/>
+    <polygon points="184,228 194,274 158,274" fill="#ffffff" fill-opacity="0.28" stroke="none"/>
+    <line x1="184" y1="228" x2="192" y2="274" stroke="#ffffff" stroke-width="1.8" opacity="0.72"/>
+    <g class="steam" fill="none" stroke="#ffebc2" stroke-width="2" opacity="0.50">
+      <path class="steam-1" d="M694 234c-4-8 4-15 0-23"/>
+      <path class="steam-2" d="M704 231c4-8-4-14 2-22"/>
+    </g>
+    <ellipse cx="699" cy="276" rx="27" ry="6.5" fill="#231727" stroke-width="2.6"/>
+    <path d="M676 246h46c-2 20-10 29-23 29s-21-9-23-29z" fill="#d9964a" fill-opacity="0.88" stroke-width="2.6"/>
+    <ellipse cx="699" cy="246" rx="23" ry="5" fill="#f7cf86" stroke-width="2.4"/>
+    <path d="M684 253q8 9 18 10" fill="none" stroke="#fff3cf" stroke-width="2" opacity="0.55"/>
+  </g>
+
+  <!-- Subtle atmospheric vignette tying scene into glass bar -->
+  <rect width="880" height="320" fill="url(#scene-vignette)" pointer-events="none"/>
+</svg>

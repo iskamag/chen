@@ -14,8 +14,8 @@ use std::{
 };
 pub const MATE: i32 = 30_000;
 pub const MAX_EVAL: i32 = 29_000;
-const INF: i32 = 32_000;
-const MAX_PLY: usize = 128;
+pub(crate) const INF: i32 = 32_000;
+pub(crate) const MAX_PLY: usize = 128;
 
 #[derive(Clone, Debug)]
 pub struct SearchConfig {
@@ -74,8 +74,6 @@ pub struct SearchResult {
     pub hashfull: usize,
     /// Set when an opening book supplied `best_move` instead of search.
     pub book_move: Option<BookMove>,
-    /// Mixed-depth arena telemetry. Absent for uniform-depth backends.
-    pub selective: Option<crate::selective::SelectiveStats>,
 }
 impl SearchResult {
     pub fn nps(&self) -> u64 {
@@ -88,18 +86,14 @@ impl SearchResult {
         } else {
             format!("cp {}", self.score)
         };
-        let selective = self.selective.map_or_else(String::new, |s| {
-            format!(" seldepth {}", s.maximum_frontier_depth)
-        });
         let book = if self.book_move.is_some() {
             " book"
         } else {
             ""
         };
         format!(
-            "info depth {}{}{} score {} nodes {} nps {} hashfull {} time {} pv {}",
+            "info depth {}{} score {} nodes {} nps {} hashfull {} time {} pv {}",
             self.depth,
-            selective,
             book,
             score,
             self.nodes,
@@ -114,6 +108,145 @@ impl SearchResult {
         )
     }
 }
+pub(crate) struct BookSetting {
+    book: Arc<OpeningBook>,
+    max_plies: usize,
+    seed: u64,
+}
+impl BookSetting {
+    pub(crate) fn new(book: Option<Arc<OpeningBook>>, seed: u64, max_plies: usize) -> Option<Self> {
+        book.map(|book| Self {
+            book,
+            max_plies: max_plies.clamp(1, 64),
+            seed,
+        })
+    }
+    pub(crate) fn probe(
+        &self,
+        p: &Position,
+        plies: usize,
+        legal: &[Move],
+        elapsed: Duration,
+    ) -> Option<SearchResult> {
+        if plies < self.max_plies
+            && let Some(entry) = self.book.probe(p, plies, self.seed)
+            && legal.contains(&entry.mv)
+        {
+            let mut result = book_result(entry);
+            result.elapsed = elapsed;
+            return Some(result);
+        }
+        None
+    }
+}
+pub(crate) struct MoveOrderer {
+    killers: [[Option<Move>; 2]; MAX_PLY],
+    quiet_history: [[i32; 64]; 64],
+    scratch: Vec<(i32, usize, Move)>,
+}
+impl MoveOrderer {
+    pub(crate) fn new() -> Self {
+        Self {
+            killers: [[None; 2]; MAX_PLY],
+            quiet_history: [[0; 64]; 64],
+            scratch: Vec::with_capacity(64),
+        }
+    }
+    pub(crate) fn clear(&mut self) {
+        self.killers = [[None; 2]; MAX_PLY];
+        self.quiet_history = [[0; 64]; 64];
+    }
+    pub(crate) fn age(&mut self) {
+        self.killers = [[None; 2]; MAX_PLY];
+        for row in &mut self.quiet_history {
+            for cell in row {
+                *cell /= 4;
+            }
+        }
+    }
+    pub(crate) fn record_cutoff(&mut self, ply: usize, mv: Move, depth: i32) {
+        let slot = ply.min(MAX_PLY - 1);
+        if self.killers[slot][0] != Some(mv) {
+            self.killers[slot][1] = self.killers[slot][0];
+            self.killers[slot][0] = Some(mv);
+        }
+        let h = &mut self.quiet_history[mv.from as usize][mv.to as usize];
+        *h = (*h + depth * depth).min(600_000);
+    }
+    pub(crate) fn order(
+        &mut self,
+        p: &Position,
+        moves: &mut [Move],
+        hash_move: Option<Move>,
+        priority_move: Option<Move>,
+        ply: usize,
+    ) {
+        if moves.len() < 2 {
+            return;
+        }
+        let killers = self.killers[ply.min(MAX_PLY - 1)];
+        self.scratch.clear();
+        for (index, &mv) in moves.iter().enumerate() {
+            let score = if Some(mv) == priority_move {
+                2_200_000
+            } else if Some(mv) == hash_move {
+                2_000_000
+            } else if is_capture(p, mv) {
+                let victim = p
+                    .piece_at(mv.to)
+                    .map_or(100, |(_, piece)| VALUES[piece.index()]);
+                let attacker = p
+                    .piece_at(mv.from)
+                    .map_or(0, |(_, piece)| VALUES[piece.index()]);
+                1_000_000 + victim * 10 - attacker
+                    + mv.promotion.map_or(0, |piece| VALUES[piece.index()])
+            } else if let Some(promo) = mv.promotion {
+                900_000 + VALUES[promo.index()]
+            } else if killers[0] == Some(mv) {
+                800_000
+            } else if killers[1] == Some(mv) {
+                700_000
+            } else {
+                self.quiet_history[mv.from as usize][mv.to as usize]
+            };
+            self.scratch.push((-score, index, mv));
+        }
+        self.scratch
+            .sort_unstable_by_key(|&(score, index, _)| (score, index));
+        for (mv, &(_, _, ordered)) in moves.iter_mut().zip(&self.scratch) {
+            *mv = ordered;
+        }
+    }
+}
+pub(crate) fn is_capture(p: &Position, mv: Move) -> bool {
+    p.piece_at(mv.to).is_some()
+        || (p
+            .piece_at(mv.from)
+            .is_some_and(|(_, piece)| piece == Piece::Pawn)
+            && mv.from % 8 != mv.to % 8)
+}
+pub(crate) fn is_draw(p: &Position, history: &[u64], min_reps: usize) -> bool {
+    p.halfmove_clock() >= 100
+        || p.insufficient_material()
+        || history
+            .iter()
+            .rev()
+            .take(p.halfmove_clock() as usize + 1)
+            .filter(|&&h| h == p.hash())
+            .count()
+            >= min_reps
+}
+// Draw context is mixed into TT identity; entries cannot cross different game histories.
+pub(crate) fn tt_key(p: &Position, history: &[u64]) -> u64 {
+    history
+        .iter()
+        .rev()
+        .take(p.halfmove_clock() as usize + 1)
+        .fold(
+            p.hash() ^ (p.halfmove_clock() as u64).wrapping_mul(0x9e3779b97f4a7c15),
+            |acc, h| acc.rotate_left(7) ^ h.wrapping_mul(0x517cc1b727220a95),
+        )
+}
 pub struct Searcher {
     config: SearchConfig,
     evaluator: Box<dyn Evaluator>,
@@ -125,21 +258,10 @@ pub struct Searcher {
     qnodes: u64,
     aborted: bool,
     history: Vec<u64>,
-    killers: [[Option<Move>; 2]; MAX_PLY],
-    quiet_history: [[i32; 64]; 64],
-    // Each active ply borrows its own child-PV scratch buffer. Reusing capacity
-    // across siblings and iterations avoids allocating a Vec for every edge.
+    orderer: MoveOrderer,
     child_pvs: [Vec<Move>; MAX_PLY],
-    // Ordering completes before descent, so all plies can share this storage.
-    order_scratch: Vec<(i32, usize, Move)>,
     stats: SearchStats,
-    /// Book probe depth and, when loaded, the book itself. Disabled by default.
     book: Option<BookSetting>,
-}
-struct BookSetting {
-    book: std::sync::Arc<OpeningBook>,
-    max_plies: usize,
-    seed: u64,
 }
 impl Searcher {
     pub fn new(evaluator: Box<dyn Evaluator>, config: SearchConfig) -> Self {
@@ -155,10 +277,8 @@ impl Searcher {
             qnodes: 0,
             aborted: false,
             history: Vec::new(),
-            killers: [[None; 2]; MAX_PLY],
-            quiet_history: [[0; 64]; 64],
+            orderer: MoveOrderer::new(),
             child_pvs: std::array::from_fn(|_| Vec::new()),
-            order_scratch: Vec::new(),
             stats: SearchStats::default(),
             book: None,
         }
@@ -189,25 +309,15 @@ impl Searcher {
     }
     /// Enable the opening book, or disable it with `None`. `seed` of zero picks
     /// the most common book move; any other seed varies the choice per game.
-    pub fn set_book(
-        &mut self,
-        book: Option<std::sync::Arc<OpeningBook>>,
-        seed: u64,
-        max_plies: usize,
-    ) {
-        self.book = book.map(|book| BookSetting {
-            book,
-            max_plies: max_plies.clamp(1, 64),
-            seed,
-        });
+    pub fn set_book(&mut self, book: Option<Arc<OpeningBook>>, seed: u64, max_plies: usize) {
+        self.book = BookSetting::new(book, seed, max_plies);
     }
     pub fn book_enabled(&self) -> bool {
         self.book.is_some()
     }
     pub fn clear(&mut self) {
         self.table.clear();
-        self.quiet_history = [[0; 64]; 64];
-        self.killers = [[None; 2]; MAX_PLY];
+        self.orderer.clear();
     }
     pub fn evaluator_name(&self) -> &'static str {
         self.evaluator.name()
@@ -247,16 +357,14 @@ impl Searcher {
             stopped: false,
             hashfull: 0,
             book_move: None,
-            selective: None,
         };
         if !moves.is_empty() {
             // History is previous positions only; its length is the ply count.
-            if let Some(setting) = &self.book
-                && history.len() < setting.max_plies
-                && let Some(entry) = setting.book.probe(p, history.len(), setting.seed)
-                && moves.contains(&entry.mv)
+            if let Some(result) = self
+                .book
+                .as_ref()
+                .and_then(|b| b.probe(p, history.len(), &moves, Duration::ZERO))
             {
-                let result = book_result(entry);
                 report(&result);
                 return result;
             }
@@ -318,79 +426,14 @@ impl Searcher {
             return false;
         }
         self.nodes += 1;
-        #[cfg(feature = "causal-profile")]
-        if self.nodes & 255 == 0 {
-            coz::progress!("cpu_256_visited_nodes");
-        }
         if q {
             self.qnodes += 1;
         }
         true
     }
-    fn draw(&self, p: &Position) -> bool {
-        p.halfmove_clock() >= 100
-            || p.insufficient_material()
-            || self
-                .history
-                .iter()
-                .rev()
-                .take(p.halfmove_clock() as usize + 1)
-                .filter(|&&h| h == p.hash())
-                .count()
-                >= 3
-    }
-    // Draw context is mixed into TT identity; entries cannot cross different game histories.
-    fn tt_key(&self, p: &Position) -> u64 {
-        self.history
-            .iter()
-            .rev()
-            .take(p.halfmove_clock() as usize + 1)
-            .fold(
-                p.hash() ^ (p.halfmove_clock() as u64).wrapping_mul(0x9e3779b97f4a7c15),
-                |acc, h| acc.rotate_left(7) ^ h.wrapping_mul(0x517cc1b727220a95),
-            )
-    }
-    fn capture(p: &Position, mv: Move) -> bool {
-        p.piece_at(mv.to).is_some()
-            || (p
-                .piece_at(mv.from)
-                .is_some_and(|(_, piece)| piece == Piece::Pawn)
-                && mv.from % 8 != mv.to % 8)
-    }
     fn ordered(&mut self, p: &Position, moves: &mut [Move], hash_move: Option<Move>, ply: usize) {
-        if !self.config.move_ordering || moves.len() < 2 {
-            return;
-        }
-        self.order_scratch.clear();
-        for (index, &mv) in moves.iter().enumerate() {
-            let score = if Some(mv) == hash_move {
-                2_000_000
-            } else if Self::capture(p, mv) {
-                let victim = p
-                    .piece_at(mv.to)
-                    .map_or(100, |(_, piece)| VALUES[piece.index()]);
-                let attacker = p
-                    .piece_at(mv.from)
-                    .map_or(0, |(_, piece)| VALUES[piece.index()]);
-                1_000_000 + victim * 10 - attacker
-                    + mv.promotion.map_or(0, |piece| VALUES[piece.index()])
-            } else if mv.promotion.is_some() {
-                900_000
-            } else if self.killers[ply][0] == Some(mv) {
-                800_000
-            } else if self.killers[ply][1] == Some(mv) {
-                700_000
-            } else {
-                self.quiet_history[mv.from as usize][mv.to as usize]
-            };
-            self.order_scratch.push((-score, index, mv));
-        }
-        // The original index preserves the previous stable ordering for equal
-        // scores while the unstable sort needs no temporary allocation.
-        self.order_scratch
-            .sort_unstable_by_key(|&(score, index, _)| (score, index));
-        for (mv, &(_, _, ordered)) in moves.iter_mut().zip(&self.order_scratch) {
-            *mv = ordered;
+        if self.config.move_ordering {
+            self.orderer.order(p, moves, hash_move, None, ply);
         }
     }
     fn negamax(
@@ -416,13 +459,13 @@ impl Searcher {
                 0
             };
         }
-        if self.draw(p) {
+        if is_draw(p, &self.history, 3) {
             return 0;
         }
         if ply >= MAX_PLY - 1 || depth <= 0 {
             return self.static_eval(p);
         }
-        let key = self.tt_key(p);
+        let key = tt_key(p, &self.history);
         let entry = if self.config.tt {
             self.table.get(key)
         } else {
@@ -451,7 +494,7 @@ impl Searcher {
         let mut best_move = None;
         let mut child = std::mem::take(&mut self.child_pvs[ply]);
         for (index, mv) in moves.into_iter().enumerate() {
-            let quiet = !Self::capture(p, mv) && mv.promotion.is_none();
+            let quiet = !is_capture(p, mv) && mv.promotion.is_none();
             let undo = p.make_move(mv);
             self.evaluator.after_make(p, mv);
             self.history.push(p.hash());
@@ -486,12 +529,7 @@ impl Searcher {
             alpha = alpha.max(score);
             if alpha >= beta {
                 if quiet {
-                    if self.killers[ply][0] != Some(mv) {
-                        self.killers[ply][1] = self.killers[ply][0];
-                        self.killers[ply][0] = Some(mv);
-                    }
-                    let h = &mut self.quiet_history[mv.from as usize][mv.to as usize];
-                    *h = (*h + depth * depth).min(600_000);
+                    self.orderer.record_cutoff(ply, mv, depth);
                 }
                 break;
             }
@@ -535,7 +573,7 @@ impl Searcher {
         if moves.is_empty() && (check || !p.has_legal_move()) {
             return if check { -MATE + ply as i32 } else { 0 };
         }
-        if self.draw(p) {
+        if is_draw(p, &self.history, 3) {
             return 0;
         }
         if ply >= MAX_PLY - 1 {
@@ -578,7 +616,7 @@ impl Searcher {
         best
     }
 }
-fn to_tt(score: i32, ply: usize) -> i32 {
+pub(crate) fn to_tt(score: i32, ply: usize) -> i32 {
     if score >= MATE - MAX_PLY as i32 {
         score + ply as i32
     } else if score <= -MATE + MAX_PLY as i32 {
@@ -587,7 +625,7 @@ fn to_tt(score: i32, ply: usize) -> i32 {
         score
     }
 }
-fn from_tt(score: i32, ply: usize) -> i32 {
+pub(crate) fn from_tt(score: i32, ply: usize) -> i32 {
     if score >= MATE - MAX_PLY as i32 {
         score - ply as i32
     } else if score <= -MATE + MAX_PLY as i32 {
@@ -694,7 +732,7 @@ mod tests {
                             Bound::Lower => assert!(beta <= value && value <= true_value),
                             Bound::Upper => assert!(true_value <= value && value <= alpha),
                         }
-                        assert_eq!(s.table.get(s.tt_key(&p)).unwrap().bound, bound);
+                        assert_eq!(s.table.get(tt_key(&p, &s.history)).unwrap().bound, bound);
                         if bound == Bound::Exact {
                             let undo = p.make_move(pv[0]);
                             assert_eq!(-exhaustive(&mut p, 1, 1), true_value);

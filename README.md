@@ -2,64 +2,65 @@
 
 # Chen
 
-A chess engine written from scratch in Rust, with a playable browser app and
-experimental GPU search backends. The default CPU engine has no runtime dependencies.
-It supports UCI, legal move generation, iterative alpha-beta search, quiescence,
-transposition tables, and material or tapered evaluation. An optional opening
-book built from the public-domain Lichess `chess-openings` dataset is fetched at
-build time and can be enabled per game; see
-[the opening book notes](docs/OPENING_BOOK.md).
+A self-contained Rust chess engine and playable browser app. The core engine has
+zero runtime dependencies and defaults to **Rainbow (`Prism`)** — a pure-integer
+optical/physical evaluator (Sun Lens-Flare, Sword Fresnel BRDF, `4×4` Mirror-PU
+Radiance Cascade, `u64` promotion bit-waves, and `F_4093` Grassmann defender
+overloading) with zero piece-square tables, zero named heuristics, and zero floats.
 
-The browser includes serious Chen and **Drowsy Chen**, a deliberately distracted
-rollout experiment. Resource levels are not calibrated ratings.
+Two classical siblings sit alongside it:
+- **Prism (`rainbow`, default)** — Rainbow Radiance evaluator + PVS/TT + sound CDCL mate/capture clauses.
+- **Classic (`hybrid`)** — fast 2-ply mate/reply safety screen + Tapered PVS.
+- **Scholar (`serious`)** — Tapered evaluation with PVS, transposition table, and quiescence.
 
-## Run
+An optional opening book built from the public-domain Lichess `chess-openings`
+dataset is fetched at build time; see [docs/OPENING_BOOK.md](docs/OPENING_BOOK.md).
 
-Install Rust with Cargo (Rust edition 2024), then:
+## Build & Run
+
+Requires Rust (edition 2024):
 
 ```sh
 cargo build --release --locked
 ./target/release/chen
 ```
 
-Load `target/release/chen` as a UCI engine in a chess GUI, or use stdin/stdout:
+Run as a UCI engine:
 
 ```text
 uci
 isready
 position startpos moves e2e4 e7e5
-go depth 4
+go depth 6
 ```
 
-Wait for `bestmove`. Send `stop` to interrupt a search and `quit` to exit.
-
-For the browser app on Linux:
+Run the playable browser app (workspace member `chen-web`):
 
 ```sh
-cargo run --release --locked --manifest-path web/Cargo.toml
+cargo run --release --package chen-web --locked
 ```
 
-Open **http://127.0.0.1:8787**. See [browser instructions](web/README.md) for
-controls and server settings.
+Then open **http://127.0.0.1:8787** (public deployment: `https://iskamag.com/games/play-with-chen/`).
 
-## Check
+## Layout
+
+- `src/` — core chess rules (`core`, `attacks`), evaluators (`rainbow/`, `eval`), search (`search`, `hybrid`, `tt`, `backend`), opening book (`opening`), strength limits (`strength`), and UCI/bench CLI (`main`).
+- `web/` — zero-framework HTTP/JSON server (`main`, `game`, `notation`) and handcrafted SVG/CSS browser UI (`static/`).
+- `deployment/` — OpenRC user services, nginx reverse-proxy snippet, and aggregate traffic monitor.
+- `tests/` — perft, rules, evaluator, search, Rainbow/Grassmann, and UCI integration tests.
+
+## Checks
 
 ```sh
-cargo test --release --locked
 cargo fmt --all -- --check
-cargo clippy --locked --all-targets --all-features -- -D warnings
-./target/release/chen perft 5 # 4,865,609
+cargo clippy --workspace --locked --all-targets -- -D warnings
+cargo test --release --workspace --locked
+cargo build --release --package chen-web --locked
+python3 web/smoke.py target/release/chen-web
+node web/client-race-test.js
+python3 deployment/test_traffic.py
 ```
 
-A CPU-only [counterfactual codec experiment](docs/research/CHESS_CODEC.md)
-composes sparse alternatives together. Its searchless policy is selectable with
-`setoption name Backend value codec-policy`; see [how it works](docs/research/CODEC_POLICY.md).
+## License
 
-Optional HIP experiments target AMD gfx1030 and require ROCm;
-see [GPU setup](docs/GPU_INTEGRATION.md).
-Optional [neural experiments](neural/README.md) live in `neural/` and focus on
-compact recurrent tactical models. They are not required to build or play.
-[Research status](docs/research/STATUS.md) records historical experiments and
-their limitations. [Artifact policy](docs/ARTIFACTS.md) explains which evidence
-is included in Git. MIT licensed; see [LICENSE](LICENSE) and
-[third-party notices](THIRD_PARTY_NOTICES.md) for archived oracle source.
+MIT ([LICENSE](LICENSE)). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

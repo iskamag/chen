@@ -10,8 +10,8 @@ machine running it. A reverse proxy forwards both the board assets and API.
 1. Build and run on the engine machine:
 
    ```sh
-   cargo build --release --manifest-path web/Cargo.toml
-   web/target/release/chen-web
+   cargo build --release --package chen-web --locked
+   ./target/release/chen-web
    ```
 
 2. If the public host cannot directly reach this machine, open a tunnel **from
@@ -60,7 +60,7 @@ connections, queue length, retained results, histories, time/depth/nodes are bou
 
 Compute runs on six independent single-threaded search workers by default
 (`CHEN_WEB_WORKERS=1..6`) with up to eight waiting jobs in a shared queue, a
-50–5000 ms time budget, depth 1–64 and optional 1–20M node cap. Queue-full requests
+50–1000 ms time budget, depth 1–64 and optional 1–20M node cap. Queue-full requests
 return 429. This is a small experimental service rather than a production hosting
 platform; expose it only at the intended checkpoint audience/load. Search timing
 excludes queue wait, replay, HTTP transport and TT allocation. Polling does not
